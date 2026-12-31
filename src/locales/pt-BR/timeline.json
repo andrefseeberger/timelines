@@ -1,6 +1,6 @@
 {
   "calendar": {
-    "addHint": "Clique duas vezes para adicionar um evento",
+    "addHint": "Clique duas vezes para adicionar um evento ou arraste por vários dias para adicionar um período",
     "backToMonth": "Voltar ao mês",
     "empty": "Ainda não há elementos com data. Clique duas vezes em um dia para adicionar um evento.",
     "month": "Mês",
@@ -140,7 +140,7 @@
       "date": "Data",
       "query": "Consulta",
       "tags": "Etiquetas",
-      "tagsHint": "Clique para filtrar · Shift para consultar",
+      "tagsHint": "Clique para filtrar · Shift+clique para consultar",
       "type": "Tipo"
     },
     "noActiveFilter": "Nenhum filtro ativo",
@@ -165,24 +165,24 @@
   },
   "groupPanel": {
     "addExistingNote": "Adicionar nota existente",
-    "addInside": "",
-    "collapse": "",
+    "addInside": "Adicionar grupo interno",
+    "collapse": "Recolher grupo",
     "createNote": "Criar nota",
-    "customRange": "",
+    "customRange": "Intervalo personalizado",
     "elements": "Elementos",
-    "expand": "",
-    "fitToEvents": "",
-    "fullTimeline": "",
+    "expand": "Expandir grupo",
+    "fitToEvents": "Ajustar aos eventos",
+    "fullTimeline": "Linha do tempo inteira",
     "hideBand": "Ocultar faixa",
-    "hideOutline": "",
-    "outsideRange_one": "",
-    "outsideRange_many": "",
-    "outsideRange_other": "",
-    "range": "",
+    "hideOutline": "Ocultar contorno",
+    "outsideRange_one": "{{count}} elemento fora deste intervalo",
+    "outsideRange_many": "{{count}} elementos fora deste intervalo",
+    "outsideRange_other": "{{count}} elementos fora deste intervalo",
+    "range": "Intervalo",
     "showBand": "Mostrar faixa",
-    "showOutline": "",
+    "showOutline": "Mostrar contorno",
     "visible": "Visível",
-    "width": ""
+    "width": "Largura"
   },
   "iconCategories": {
     "arts": "Artes, mídia e jogos",
@@ -287,7 +287,7 @@
   "openSource": "Abrir fonte",
   "options": {
     "inherit": "Herdar",
-    "none": ""
+    "none": "Nenhum"
   },
   "playback": {
     "direction": "Direção",
@@ -382,7 +382,7 @@
   },
   "relationType": {
     "branchFrom": "Ramificado de",
-    "extendFrom": "Extendido de"
+    "extendFrom": "Estendido de"
   },
   "rightPanel": {
     "addProperty": "Adicionar propriedade",
@@ -472,7 +472,7 @@
       "color": "Cor do grupo",
       "noMatches": "Nenhum grupo correspondente",
       "none": "Nenhum grupo encontrado",
-      "toggle": ""
+      "toggle": "Mostrar ou ocultar grupos internos"
     },
     "newTimeline": "Nova linha do tempo",
     "noTimelines": "Nenhuma linha do tempo encontrada",

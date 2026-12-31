@@ -24,7 +24,7 @@
     "alsoDeleteImages": "Excluir também as imagens desta linha do tempo",
     "alsoDeleteNotes": "Excluir também as notas desta linha do tempo",
     "closeAria": "Fechar janela de exclusão",
-    "confirmText": "Você tem certeza que deseja deletar \"{{fileName}}\"? Esta ação não pode ser desfeita.",
+    "confirmText": "Tem certeza de que deseja excluir \"{{fileName}}\"? Esta ação não pode ser desfeita.",
     "title": "Excluir linha do tempo"
   },
   "deleteElement": {
@@ -402,7 +402,7 @@
   },
   "newTimelineButton": "Nova linha do tempo",
   "noEditsYet": "Nenhuma edição ainda",
-  "noEditsYetLower": "Nenhuma edição ainda",
+  "noEditsYetLower": "nenhuma edição ainda",
   "searchAria": "Pesquisar linhas do tempo",
   "searchPlaceholder": "Pesquisar linhas do tempo...",
   "skipped": {
@@ -417,7 +417,7 @@
   },
   "sortAscending": "Crescente",
   "sortBy": "Ordenar por",
-  "sortByField": "Ordernar por \"{{field}}\"",
+  "sortByField": "Ordenar por \"{{field}}\"",
   "sortDescending": "Decrescente",
   "sortedByField": "Ordenado por \"{{field}}\", {{direction}}. Clique para inverter.",
   "sortHeaders": {
@@ -442,19 +442,26 @@
     "welcome": "Boas-vindas ao Timelines Studio"
   },
   "sync": {
+    "error": "Erro de sincronização",
+    "git": "Sincronização Git",
     "lastSynced": "Última sincronização {{when}}",
     "notSyncedYet": "Ainda não sincronizado",
-    "syncedAgo": "Sincronizado {{when}}"
+    "offline": "Offline",
+    "pending": "Pendente",
+    "synced": "Sincronizado",
+    "syncedAgo": "Sincronizado {{when}}",
+    "syncing": "Sincronizando",
+    "tokenNeeded": "Token necessário"
   },
   "time": {
-    "daysAgo_one": "Há {{count}} dia",
-    "daysAgo_many": "Há {{count}} de dias",
-    "daysAgo_other": "Há {{count}} dias",
-    "today": "Hoje",
-    "weeksAgo_one": "Há {{count}} semana",
-    "weeksAgo_many": "Há {{count}} de semanas",
-    "weeksAgo_other": "Há {{count}} semanas",
-    "yesterday": "Ontem"
+    "daysAgo_one": "há {{count}} dia",
+    "daysAgo_many": "Há {{count}} dias",
+    "daysAgo_other": "há {{count}} dias",
+    "today": "hoje",
+    "weeksAgo_one": "há {{count}} semana",
+    "weeksAgo_many": "Há {{count}} semanas",
+    "weeksAgo_other": "há {{count}} semanas",
+    "yesterday": "ontem"
   },
   "titleBar": {
     "back": "Voltar",

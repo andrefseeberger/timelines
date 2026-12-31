@@ -427,9 +427,16 @@
     "welcome": "Welcome to Timelines Studio"
   },
   "sync": {
+    "error": "Sync Error",
+    "git": "Git Sync",
     "lastSynced": "last synced {{when}}",
     "notSyncedYet": "Not synced yet",
-    "syncedAgo": "Synced {{when}}"
+    "offline": "Offline",
+    "pending": "Pending",
+    "synced": "Synced",
+    "syncedAgo": "Synced {{when}}",
+    "syncing": "Syncing",
+    "tokenNeeded": "Token Needed"
   },
   "time": {
     "daysAgo_one": "{{count}} day ago",

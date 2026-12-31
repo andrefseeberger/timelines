@@ -1403,24 +1403,24 @@ export default function HomePage({
   const gitSyncChip = useMemo(() => {
     const state = gitSyncStatus?.state || "disconnected";
     if (state === "syncing" || gitSyncBusy === "sync-now") {
-      return { label: "Syncing", icon: RefreshCw, className: "is-syncing" };
+      return { label: t("app:sync.syncing", "Syncing"), icon: RefreshCw, className: "is-syncing" };
     }
     if (state === "idle") {
-      return { label: "Synced", icon: CheckCircle2, className: "is-ok" };
+      return { label: t("app:sync.synced", "Synced"), icon: CheckCircle2, className: "is-ok" };
     }
     if (state === "dirty") {
-      return { label: "Pending", icon: Cloud, className: "is-dirty" };
+      return { label: t("app:sync.pending", "Pending"), icon: Cloud, className: "is-dirty" };
     }
     if (state === "offline") {
-      return { label: "Offline", icon: CloudOff, className: "is-warn" };
+      return { label: t("app:sync.offline", "Offline"), icon: CloudOff, className: "is-warn" };
     }
     if (state === "auth-expired") {
-      return { label: "Token Needed", icon: AlertTriangle, className: "is-error" };
+      return { label: t("app:sync.tokenNeeded", "Token Needed"), icon: AlertTriangle, className: "is-error" };
     }
     if (state === "error") {
-      return { label: "Sync Error", icon: AlertTriangle, className: "is-error" };
+      return { label: t("app:sync.error", "Sync Error"), icon: AlertTriangle, className: "is-error" };
     }
-    return { label: "Git Sync", icon: Cloud, className: "" };
+    return { label: t("app:sync.git", "Git Sync"), icon: Cloud, className: "" };
   }, [gitSyncStatus?.state, gitSyncBusy]);
 
   const gitSyncRemoteOpenUrl = useMemo(() => {

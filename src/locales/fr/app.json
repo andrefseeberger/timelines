@@ -442,9 +442,16 @@
     "welcome": "Bienvenue dans Timelines Studio"
   },
   "sync": {
+    "error": "",
+    "git": "",
     "lastSynced": "dernière synchronisation {{when}}",
     "notSyncedYet": "Pas encore synchronisé",
-    "syncedAgo": "Synchronisé {{when}}"
+    "offline": "",
+    "pending": "",
+    "synced": "",
+    "syncedAgo": "Synchronisé {{when}}",
+    "syncing": "",
+    "tokenNeeded": ""
   },
   "time": {
     "daysAgo_one": "il y a {{count}} jour",

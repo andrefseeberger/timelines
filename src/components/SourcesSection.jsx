@@ -167,7 +167,7 @@ export default function SourcesSection({ sources, sourceLink, isEditMode, onSour
           </div>
         </div>
       ) : (
-        <button type="button" className="source-add-btn" onClick={() => setIsFormOpen(true)}>+ Add source</button>
+        <button type="button" className="source-add-btn" onClick={() => setIsFormOpen(true)}>+ {t("sources.add", "Add source")}</button>
       ))}
     </div>
   );

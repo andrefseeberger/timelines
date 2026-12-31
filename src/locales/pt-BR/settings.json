@@ -192,10 +192,10 @@
       "open": "Abrir documentação"
     },
     "durationUnit": {
-      "calendarNote": "",
+      "calendarNote": "Não é usada enquanto a visualização de calendário está ativada, pois as durações são exibidas em anos, meses e dias.",
       "description": "Nome de uma unidade da linha do tempo nas durações (por exemplo, \"Ma\" em uma linha do tempo em milhões de anos atrás). É usado como digitado, sem plural automático.",
       "label": "Unidade de duração",
-      "placeholder": "Anos"
+      "placeholder": "anos"
     },
     "end": {
       "description": "O último ano ou data exibido na linha do tempo.",
@@ -211,11 +211,11 @@
       "systemDefault": "Padrão do sistema"
     },
     "largeViewSwitcher": {
-      "description": "",
-      "label": ""
+      "description": "Aumenta o seletor de visualização na barra de título.",
+      "label": "Seletor de visualização grande"
     },
     "length": {
-      "description": "Valores maiores permitem incluir mais eventos com menos sobreposição. {{alt}}+rolagem na linha do tempo também altera isso, e em Configurações do aplicativo > Atalhos você pode passar isso para {{mod}}+rolagem.",
+      "description": "Valores maiores permitem incluir mais eventos com menos sobreposição. {{alt}}+rolagem na linha do tempo também altera o comprimento. Em Configurações do aplicativo > Atalhos, você pode trocar esse atalho para {{mod}}+rolagem.",
       "label": "Comprimento da linha do tempo"
     },
     "logScale": {
