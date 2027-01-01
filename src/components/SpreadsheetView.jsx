@@ -20,8 +20,6 @@ import { getPropertyFieldType, getReferencedProperty } from "../utils/propertyFi
 import { getProperties, getTagProperties, getTagsIn, withTagsIn } from "../utils/tagDetails";
 import { normalizeTagValue } from "../utils/validation";
 
-const TYPE_LABEL = { event: "Event", span: "Span", era: "Era" };
-
 // Events carry a single `approximate` flag; ranges mark each end on its own
 const approxField = (el, col) =>
   col === "approxEnd" ? "approxEnd" : el.type === "event" ? "approximate" : "approxStart";
@@ -67,6 +65,11 @@ export default function SpreadsheetView({
   readOnly = false,
 }) {
   const { t } = useTranslation("timeline");
+  const TYPE_LABEL = {
+    event: t("elementTypes.event", "Event"),
+    span: t("elementTypes.span", "Span"),
+    era: t("elementTypes.era", "Era"),
+  };
   const [editCell, setEditCell] = useState(null);
   const [editValue, setEditValue] = useState("");
   const [selectedCell, setSelectedCell] = useState(null); // { id, field } selection anchor
@@ -1109,7 +1112,7 @@ export default function SpreadsheetView({
         <td key={field} className={`sheet-cell sheet-cell-muted sheet-cell-editable${selClass}`} style={{ width: cellW }}
           onClick={(e) => { selectCell(e, el.id, field); toggleParentType(e); }}>
           <span className="sheet-type-text" data-type={isExtend ? "extend" : "branch"}>
-            {isExtend ? "extend" : "branch"}
+            {isExtend ? t("parentType.extend", "extend") : t("parentType.branch", "branch")}
           </span>
         </td>
       );
@@ -1289,7 +1292,7 @@ export default function SpreadsheetView({
                 <span style={{ width: 12, height: 12, borderRadius: 3, background: el.color, flexShrink: 0, border: "1px solid color-mix(in srgb, currentColor, transparent 70%)" }} />
                 <span style={{ fontFamily: "monospace", fontSize: "var(--text-xs)" }}>{el.color}</span>
               </span>
-            : <span className="sheet-cell-empty">inherit</span>}
+            : <span className="sheet-cell-empty">{t("options.inherit", "Inherit")}</span>}
         </td>
       );
     }
@@ -1308,6 +1311,7 @@ export default function SpreadsheetView({
       const sizeOptions = el.type === "span"
         ? [["thin","Thin"],["normal","Normal"],["thick","Thick"]]
         : [["normal","Normal"],["thick","Thick"],["extra-thick","Extra Thick"]];
+      const sizeLabel = sizeOptions.find(([v]) => v === sizeVal)?.[1] ?? sizeVal;
       if (isEditing) {
         return (
           <td key={field} className="sheet-cell sheet-cell-editing" style={{ width: cellW }}>
@@ -1324,7 +1328,7 @@ export default function SpreadsheetView({
               onBlur={() => setEditCell(null)}
               onKeyDown={(e) => { if (e.key === "Escape") setEditCell(null); }}
             >
-              {sizeOptions.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              {sizeOptions.map(([v, l]) => <option key={v} value={v}>{t(`sizes.${v}`, l)}</option>)}
             </select>
           </td>
         );
@@ -1333,7 +1337,7 @@ export default function SpreadsheetView({
         <td key={field} className={`sheet-cell sheet-cell-muted sheet-cell-editable${selClass}`} style={{ width: cellW }}
           onClick={(e) => selectCell(e, el.id, field)}
           onDoubleClick={(e) => startEdit(e, el.id, field)}>
-          {sizeVal || <span className="sheet-cell-empty">—</span>}
+          {sizeVal ? t(`sizes.${sizeVal}`, sizeLabel) : <span className="sheet-cell-empty">—</span>}
         </td>
       );
     }
@@ -1401,7 +1405,7 @@ export default function SpreadsheetView({
         <td key={field} className={`sheet-cell sheet-cell-muted sheet-cell-editable${selClass}`} style={{ width: cellW }}
           onClick={(e) => selectCell(e, el.id, field)}
           onDoubleClick={(e) => startEdit(e, el.id, field)}>
-          {styleVal || <span className="sheet-cell-empty">—</span>}
+          {t(`lineStyles.${styleVal}`, styleVal) || <span className="sheet-cell-empty">—</span>}
         </td>
       );
     }

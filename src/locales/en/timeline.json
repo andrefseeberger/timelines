@@ -285,6 +285,10 @@
     "inherit": "Inherit",
     "none": "None"
   },
+  "parentType": {
+    "branch": "branch",
+    "extend": "extend"
+  },
   "playback": {
     "direction": "Direction",
     "faster": "Faster",

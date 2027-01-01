@@ -44,10 +44,10 @@
     "hideYear": "Ocultar data",
     "icon": "Ícone",
     "lineStyle": "Estilo da linha",
-    "mergeInto": "Unir a",
+    "mergeInto": "Convergir para",
     "note": "Nota",
     "parent": "Elemento pai",
-    "parentType": "Tipo do elemento pai",
+    "parentType": "Tipo de vínculo",
     "size": "Tamanho",
     "sources": "Fontes",
     "tags": "Etiquetas",
@@ -288,6 +288,10 @@
   "options": {
     "inherit": "Herdar",
     "none": "Nenhum"
+  },
+  "parentType": {
+    "branch": "Independente",
+    "extend": "Continuação"
   },
   "playback": {
     "direction": "Direção",

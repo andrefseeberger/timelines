@@ -285,6 +285,10 @@
     "inherit": "Overnemen",
     "none": ""
   },
+  "parentType": {
+    "branch": "",
+    "extend": ""
+  },
   "playback": {
     "direction": "Richting",
     "faster": "Sneller",

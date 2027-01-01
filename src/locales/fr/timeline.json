@@ -289,6 +289,10 @@
     "inherit": "Hériter",
     "none": ""
   },
+  "parentType": {
+    "branch": "",
+    "extend": ""
+  },
   "playback": {
     "direction": "Sens",
     "faster": "Plus rapide",
