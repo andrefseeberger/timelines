@@ -2000,14 +2000,14 @@ export default function Sidebar({
             onClick={() => handleElementMenuAction(() => onEditElement?.(elementMenu.element.id))}
           >
             <Edit2 size={16} />
-            <span>Edit {elementMenu.element.type.charAt(0).toUpperCase() + elementMenu.element.type.slice(1)}</span>
+            <span>{t("contextMenu.edit", "Edit {{type}}", { type: t(`elementTypes.${elementMenu.element.type}`, elementMenu.element.type) })}</span>
           </button>
           <button
             className="context-menu-item"
             onClick={() => handleElementMenuAction(() => onDuplicateElement?.(elementMenu.element.id))}
           >
             <Copy size={16} />
-            <span>Duplicate {elementMenu.element.type.charAt(0).toUpperCase() + elementMenu.element.type.slice(1)}</span>
+            <span>{t("contextMenu.duplicate", "Duplicate {{type}}", { type: t(`elementTypes.${elementMenu.element.type}`, elementMenu.element.type) })}</span>
           </button>
           {(elementMenu.element.type === "event" || elementMenu.element.type === "span") && (
             <button
@@ -2024,7 +2024,7 @@ export default function Sidebar({
             onClick={() => handleElementMenuAction(() => onDelete?.(elementMenu.element.id))}
           >
             <Trash2 size={16} />
-            <span>Delete {elementMenu.element.type.charAt(0).toUpperCase() + elementMenu.element.type.slice(1)}</span>
+            <span>{t("contextMenu.delete", "Delete {{type}}", { type: t(`elementTypes.${elementMenu.element.type}`, elementMenu.element.type) })}</span>
           </button>
         </div>
       )}
