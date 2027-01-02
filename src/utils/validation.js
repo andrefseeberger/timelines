@@ -1,4 +1,4 @@
-import { parseTimelineInput, snapToMonthGrid, isValidTimeOfDay, formatYearForInput } from "./dateUtils.js";
+import { parseTimelineInput, snapToMonthGrid, isValidTimeOfDay, formatYearForInput, formatCalendarDate } from "./dateUtils.js";
 
 // --- ID / tag / filename validators ---
 
@@ -131,7 +131,7 @@ const validateEventParents = (draft, timelineData) => {
     const eventDate = parseTimelineInput(draft.dateInput).value;
 
     if (eventDate === null) {
-      errors.push("eventDateInvalid");
+      errors.push({ code: "eventDateInvalid" });
       return errors;
     }
 
@@ -139,10 +139,23 @@ const validateEventParents = (draft, timelineData) => {
       const parentSpan = spans.find((span) => span.id === parentId);
 
       if (!parentSpan) {
-        errors.push(`Parent span "${parentId}" not found`);
+        errors.push(
+          { 
+            code: "parentNotFound",
+            params: { parent: parentId }
+          }
+        );
       } else if (eventDate < parentSpan.start || eventDate > parentSpan.end) {
         errors.push(
-          `Event date ${eventDate} is outside parent span "${parentSpan.title}" range (${parentSpan.start}-${parentSpan.end})`
+          { 
+            code: "eventOutOfParentRange",
+            params: {
+              eventDate: eventDate,
+              parentTitle: parentSpan.title,
+              parentStart: parentSpan.start,
+              parentEnd: parentSpan.end,
+            },
+          }
         );
       }
     });
@@ -159,24 +172,25 @@ export const buildValidatedUpdate = (draft, timelineData) => {
   const useMonths = timelineData?.file?.useCalendar === true;
   const timelineStart = timelineData?.file?.start;
   const timelineEnd = timelineData?.file?.end;
+  const dateFormat = formatCalendarDate("YYYY", "MM", "DD", "day") ?? null;
 
   if (draft.type === "event" && parsedDate.value === null) {
-    errors.push("eventDateInvalid");
+    errors.push({ code: "eventDateInvalid", params: { dateFormat } });
   }
   if (draft.type !== "event" && (parsedStart.value === null || parsedEnd.value === null)) {
-    errors.push("startEndInvalid");
+    errors.push({code: "startEndInvalid", params: { dateFormat } });
   }
   if (draft.type === "event" && parsedDate.value !== null) {
     if (parsedDate.value < timelineStart || parsedDate.value > timelineEnd) {
-      errors.push("eventOutOfBounds");
+      errors.push({ code: "eventOutOfBounds" });
     }
   }
   if (draft.type !== "event" && parsedStart.value !== null && parsedEnd.value !== null) {
     if (parsedStart.value >= parsedEnd.value) {
-      errors.push("startAfterEnd");
+      errors.push({ code: "startAfterEnd" });
     }
     if (parsedEnd.value <= timelineStart || parsedStart.value >= timelineEnd) {
-      errors.push("spanOutOfRange");
+      errors.push({ code: "spanOutOfRange", params: { timelineStart, timelineEnd } });
     }
   }
 
@@ -186,11 +200,16 @@ export const buildValidatedUpdate = (draft, timelineData) => {
       (el) => el.type === "span" && el.id === draft.extendFrom
     );
     if (!extendParent) {
-      errors.push(`Extend From span "${draft.extendFrom}" not found.`);
+      errors.push({
+        code: "extendFromNotFound",
+        params: {
+          extendFrom: draft.extendFrom,
+        },
+      });
     } else if (parsedStart.value !== null) {
       const parentEnd = getSpanNumericEnd(extendParent);
       if (!Number.isFinite(parentEnd) || parentEnd - parsedStart.value >= 1e-6) {
-        errors.push("extendFromMismatch");
+        errors.push({ code: "extendFromMismatch" });
       }
     }
   }

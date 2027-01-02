@@ -41,9 +41,12 @@
     "timeline": "Tijdlijn"
   },
   "validation": {
-    "eventDateInvalid": "De datum van de gebeurtenis moet een getal of MM/DD/YYYY zijn.",
+    "eventDateInvalid": "De datum van de gebeurtenis moet een getal of {{dateFormat}} zijn.",
     "eventOutOfBounds": "De datum van de gebeurtenis moet binnen de grenzen van de tijdlijn vallen.",
+    "eventOutOfParentRange": "",
     "extendFromMismatch": "Uitbreiden vanaf werkt alleen als de geselecteerde periode eindigt voordat of waar deze periode begint.",
+    "extendFromNotFound": "",
+    "parentNotFound": "",
     "scaleBothRequired": "Zowel begin als einde zijn vereist",
     "scaleInvalidEnd": "Ongeldige einddatum",
     "scaleInvalidStart": "Ongeldige startdatum",
@@ -51,6 +54,6 @@
     "scaleOutOfRange": "Schaal moet tussen 0 en 2 liggen",
     "spanOutOfRange": "Periode/tijdperk moet overlappen met het bereik van de tijdlijn.",
     "startAfterEnd": "Begin moet voor het einde liggen.",
-    "startEndInvalid": "Begin en einde moeten getallen of MM/DD/YYYY zijn."
+    "startEndInvalid": "Begin en einde moeten getallen of {{dateFormat}} zijn."
   }
 }

@@ -41,9 +41,12 @@
     "timeline": "Timeline"
   },
   "validation": {
-    "eventDateInvalid": "Event date must be a number or MM/DD/YYYY.",
+    "eventDateInvalid": "Event date must be a number or {{dateFormat}}.",
     "eventOutOfBounds": "Event date must be within the timeline bounds.",
+    "eventOutOfParentRange": "Event date {{eventDate}} is outside parent span \"{{parentTitle}}\" range ({{parentStart}}-{{parentEnd}})",
     "extendFromMismatch": "Extend From only works when the selected span ends before or at this span's start.",
+    "extendFromNotFound": "Extend From span \"{{extendFrom}}\" not found.",
+    "parentNotFound": "Parent span \"{{parent}}\" not found.",
     "scaleBothRequired": "Both start and end required",
     "scaleInvalidEnd": "Invalid end date",
     "scaleInvalidStart": "Invalid start date",
@@ -51,6 +54,6 @@
     "scaleOutOfRange": "Scale must be 0–2",
     "spanOutOfRange": "Span/Era must overlap with the timeline range.",
     "startAfterEnd": "Start must be before End.",
-    "startEndInvalid": "Start and end must be numbers or MM/DD/YYYY."
+    "startEndInvalid": "Start and end must be numbers or {{dateFormat}}."
   }
 }

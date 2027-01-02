@@ -41,16 +41,19 @@
     "timeline": "Linha do tempo"
   },
   "validation": {
-    "eventDateInvalid": "A data do evento deve ser um número ou estar no formato MM/DD/YYYY.",
+    "eventDateInvalid": "A data do evento deve ser um número ou estar no formato {{dateFormat}}.",
     "eventOutOfBounds": "A data do evento deve estar dentro dos limites da linha do tempo.",
+    "eventOutOfParentRange": "A data selecionada ({{eventDate}}) está fora do período \"{{parentTitle}}\" (de {{parentStart}} à {{parentEnd}})",
     "extendFromMismatch": "A opção \"Estender a partir de\" só funciona quando o período selecionado termina antes ou no início deste período.",
+    "extendFromNotFound": "O período indicado em \"Estender a partir de\" (\"{{extendFrom}}\") não foi encontrado.",
+    "parentNotFound": "Período pai \"{{parent}}\" não encontrado.",
     "scaleBothRequired": "O início e o fim são obrigatórios",
     "scaleInvalidEnd": "Data final inválida",
     "scaleInvalidStart": "Data inicial inválida",
     "scaleMustDiffer": "O início e o fim devem ser diferentes",
     "scaleOutOfRange": "A escala deve estar entre 0 e 2",
     "spanOutOfRange": "O período ou a era deve ter ao menos uma parte dentro dos limites da linha do tempo.",
-    "startAfterEnd": "O início deve ser anterior ao fim.",
-    "startEndInvalid": "O início e o fim devem ser números ou estar no formato MM/DD/YYYY."
+    "startAfterEnd": "A data inicial deve ser anterior à data final.",
+    "startEndInvalid": "O início e o fim devem ser números ou estar no formato {{dateFormat}}."
   }
 }
